@@ -1,8 +1,14 @@
 # nexsim.nvim
 
-Neovim integration for [`nex-lsp`](https://github.com/matricy/nexsim-releases/wiki/nex-lsp), the Nexsim VHDL language server.
+Neovim integration for [`nex-lsp`](https://github.com/matricy/nexsim-releases/wiki/nex-lsp), the VHDL language server from [Nexsim](https://nexsim.dev).
 
 Supports Neovim **0.11+** (native `vim.lsp.config`) and Neovim **0.10** (`vim.lsp.start` fallback), and automatically downloads `nex-lsp` from [matricy/nexsim-releases](https://github.com/matricy/nexsim-releases/releases/latest) if it is not already on your `PATH`.
+
+## About Nexsim
+
+**Nexsim** is a modern, unified EDA toolchain built for zero-friction hardware development — write HDL, simulate, verify, share, and iterate quickly from your editor, CLI, CI, web, or desktop, with workflows designed for both engineers and AI agents.
+
+Full IEEE 1076-2008 coverage is not complete yet and is actively being expanded, so expect some unimplemented constructs to surface as informational diagnostics along the way. `nex-lsp` shares its VHDL front end with the Nexsim simulator, meaning every release brings new language features to both your editor and simulations at once. See [Supported VHDL Features](https://nexsim.dev/docs/reference/supported-features/) and [Known Limitations](https://nexsim.dev/docs/reference/limitations/).
 
 ## Install (`lazy.nvim`)
 
