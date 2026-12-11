@@ -1,0 +1,111 @@
+*nexsim.txt*   VHDL language support for Neovim powered by nex-lsp
+
+==============================================================================
+CONTENTS                                                     *nexsim-contents*
+
+  1. Introduction .......................................... |nexsim-intro|
+  2. Quick Start ........................................... |nexsim-quickstart|
+  3. Configuration ......................................... |nexsim-setup|
+  4. Commands .............................................. |nexsim-commands|
+  5. Workspace Configuration ............................... |nexsim-workspace|
+
+==============================================================================
+1. INTRODUCTION                                                 *nexsim-intro*
+
+`nexsim` integrates `nex-lsp` (the Nexsim VHDL language server) with Neovim.
+It provides diagnostics, hover, go-to-definition, references, rename,
+completion, document symbols, semantic tokens, folding ranges, and multi-file
+workspace support.
+
+Requires Neovim 0.10+ and the `nex-lsp` binary.
+
+==============================================================================
+2. QUICK START                                             *nexsim-quickstart*
+
+Neovim 0.11+ (native `vim.lsp.config`): >lua
+  -- With editors/neovim on your runtimepath:
+  vim.lsp.enable("nex_lsp")
+<
+
+Neovim 0.10+ (using `require("nexsim").setup()`): >lua
+  require("nexsim").setup()
+<
+
+==============================================================================
+3. CONFIGURATION                                                *nexsim-setup*
+
+`require("nexsim").setup(opts)` accepts the following options:
+
+  - `cmd` (`string|string[]`, default `{ "nex-lsp" }`):
+    Command used to start the language server.
+  - `filetypes` (`string[]`, default `{ "vhdl" }`):
+    Filetypes that attach to `nex-lsp`.
+  - `root_markers` (`string[]`, default `{ "nex.toml", ".git" }`):
+    Files or directories that identify the workspace root.
+  - `autostart` (`boolean`, default `true`):
+    Automatically start `nex-lsp` when opening VHDL buffers.
+  - `auto_download` (`boolean`, default `true`):
+    Automatically download `nex-lsp` from GitHub Releases when not found on
+    `PATH` (requires `curl`).
+  - `single_file_support` (`boolean`, default `true`):
+    Allow attaching to standalone VHDL files without a root marker.
+  - `capabilities` (`table|nil`, default `nil`):
+    Extra LSP client capabilities merged with Neovim's defaults.
+  - `on_attach` (`function|nil`, default `nil`):
+    Optional `function(client, bufnr)` callback invoked on attach.
+
+Linux file watching:
+`nex-lsp` dynamically registers `workspace/didChangeWatchedFiles` when the
+client advertises `dynamicRegistration = true`. macOS and Windows enable this
+by default in Neovim; Linux users can opt in explicitly: >lua
+  require("nexsim").setup({
+    capabilities = {
+      workspace = {
+        didChangeWatchedFiles = {
+          dynamicRegistration = true,
+        },
+      },
+    },
+  })
+<
+
+==============================================================================
+4. COMMANDS                                                  *nexsim-commands*
+
+                                                                 *:NexsimInfo*
+:NexsimInfo
+    Display the configured `nex-lsp` command, binary availability, and active
+    workspace clients.
+
+                                                                *:NexsimStart*
+:NexsimStart
+    Start and attach `nex-lsp` to the current buffer.
+
+                                                              *:NexsimRestart*
+:NexsimRestart
+    Restart all active `nex-lsp` clients and re-attach their buffers.
+
+                                                              *:NexsimInstall*
+:NexsimInstall
+    Download or update the managed `nex-lsp` binary from GitHub Releases and
+    restart active clients.
+
+==============================================================================
+5. WORKSPACE CONFIGURATION                                  *nexsim-workspace*
+
+Without a `nex.toml`, `nex-lsp` recursively discovers all `.vhd` and `.vhdl`
+files under the workspace root into the `work` library.
+
+To map custom VHDL libraries or exclude paths, place a `nex.toml` at your
+workspace root: >toml
+  exclude = ["sim/**", "vendor/**"]
+
+  [libraries.mylib]
+  files = ["lib/**/*.vhd"]
+
+  [libraries.work]
+  files = ["src/**/*.vhd"]
+<
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
